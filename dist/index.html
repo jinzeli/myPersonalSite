@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explore Jinze Li’s SAP engineering experience in an interactive recruiter chat.">
+<title>Jinze Li — Recruiter Chat</title>
+<style>
+:root{color-scheme:dark;--base:#101315;--panel:#171c1f;--line:#343e42;--text:#f1f2ed;--muted:#b1bcbd;--accent:#d2f485;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--base);color:var(--text);font:1rem/1.65 system-ui,sans-serif}button,input{font:inherit}button{cursor:pointer}header,main,footer{width:min(1152px,calc(100% - 64px));margin:auto}header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:24px 0;font: .88rem var(--mono)}header span:first-child{color:var(--accent)}header span:last-child{color:var(--muted)}main{display:grid;grid-template-columns:minmax(245px,.72fr) minmax(0,1.45fr);gap:64px;align-items:start;padding:64px 0 36px}.intro{padding-top:28px}.tag{color:var(--accent);font: .875rem var(--mono)}h1{font-size:clamp(3rem,7vw,5.6rem);letter-spacing:-.075em;line-height:.94;margin:24px 0}h1 span{display:block}.intro p{color:var(--muted);max-width:32ch}.intro strong{color:var(--text);font-weight:600}.topics{margin-top:32px;padding-top:22px;border-top:1px solid var(--line);display:flex;gap:9px;flex-wrap:wrap}.topics button,.prompt,.clear{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:5px;padding:7px 10px;font: .875rem/1.45 var(--mono)}button:hover{border-color:var(--accent);color:var(--accent)}button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.terminal{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto;min-height:550px}.bar{border-bottom:1px solid var(--line);padding:15px 19px;display:flex;align-items:center;justify-content:space-between;gap:12px;font:.9rem var(--mono)}.bar strong{font-weight:500}.bar strong span{color:var(--accent);margin-right:9px}.clear{padding:5px 9px}.chat{height:clamp(350px,48vh,510px);overflow:auto;overscroll-behavior:contain;padding:22px;scrollbar-color:var(--line) transparent}.entry{margin-bottom:21px;overflow-wrap:anywhere}.label{font:.78rem var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--accent)}.question .label{color:var(--muted)}.entry p{white-space:pre-line;margin:6px 0}.prompt-list{display:flex;flex-wrap:wrap;gap:8px}.prompt{text-align:left}form{display:flex;align-items:center;gap:12px;border-top:1px solid var(--line);padding:15px 18px}form span{font:1rem var(--mono);color:var(--accent)}input{border:0;background:transparent;color:var(--text);flex:1;min-width:0;padding:7px 2px}input::placeholder{color:var(--muted)}.send{background:var(--accent);color:#172005;border:1px solid var(--accent);border-radius:5px;padding:7px 15px;font-weight:650}.send:hover{color:#172005;background:#e4ffad}footer{border-top:1px solid var(--line);font:.875rem var(--mono);color:var(--muted);padding:19px 0 25px}
+@media(max-width:800px){main{grid-template-columns:1fr;gap:26px;padding-top:24px}.intro{padding-top:0}h1 span{display:inline}h1{margin:12px 0}.topics{margin-top:18px;padding-top:14px}.terminal{min-height:0}.chat{height:390px}}@media(max-width:480px){header,main,footer{width:calc(100% - 28px)}.chat{padding:15px}.bar,form{padding:11px}.send{padding-inline:11px}} 
+</style>
+</head>
+<body>
+<header><span>JL / Professional profile</span><span>Recruiter chat</span></header>
+<main>
+<section class="intro" aria-labelledby="profile">
+<div class="tag">SAP · ERP · Manufacturing</div>
+<h1 id="profile"><span>Jinze</span> <span>Li</span></h1>
+<p><strong>Senior SAP specialist</strong> with experience across rail, manufacturing, logistics, and enterprise software.</p>
+<div class="topics" aria-label="Explore topics">
+<button type="button" data-question="Tell me about ÖBB">ÖBB</button>
+<button type="button" data-question="What did Jinze do at Wienerberger?">SAP MES</button>
+<button type="button" data-question="What was Jinze’s role at ZKW?">ERP logistics</button>
+<button type="button" data-question="What did Jinze study?">Education</button>
+</div>
+</section>
+<section class="terminal" aria-label="Recruiter chat terminal">
+<div class="bar"><strong><span aria-hidden="true">&gt;_</span>Ask about my experience</strong><button type="button" class="clear" id="clear">Clear chat</button></div>
+<div class="chat" id="chat" role="log" aria-live="polite" aria-relevant="additions"></div>
+<form id="ask"><span aria-hidden="true">&gt;</span><input id="question" aria-label="Your question" placeholder="Ask a question…" maxlength="500" autocomplete="off" required><button class="send">Send</button></form>
+</section>
+</main>
+<footer>Responses are based on Jinze’s documented professional profile.</footer>
+<script>
+const topics = [
+ {id:'overview', words:/resume|résumé|overview|timeline|background|career|lebenslauf|experience|erfahrung|about jinze/i, answer:'Jinze’s recent work spans three environments: SAP specialization at ÖBB (2023–2026), SAP MES consulting at Wienerberger (2018–2023), and ERP logistics module ownership at ZKW (2016–2018). Earlier roles included leasing software at UniCredit and SOAP services at APA-IT. Ask about any of those roles for more detail.'},
+ {id:'oebb', words:/öbb|oebb|rail|bahn/i, answer:'Jinze worked as a Senior SAP Specialist at ÖBB from 2023 to 2026. His profile ties this role to SAP BTP and BAS, SD/MM, ABAP OO, CDS, OData, RAP, CAP, BAdIs, and BAPIs. That gives a recruiter two useful interview angles: how he modeled or exposed SAP business data, and how he chose an extension approach. The profile doesn’t document a specific implementation or its outcome.'},
+ {id:'wienerberger', words:/wienerberger|mes\b|manufactur|hana|migration|go.live|mii\b|fertigung/i, answer:'At Wienerberger (2018–2023), Jinze worked as an SAP MES consultant. His experience includes HANA migration, go-live, and SAP MES/MII, alongside ABAP, Java, JavaScript, and SQL. A useful interview follow-up is how he validated manufacturing processes around go-live. His exact workstream and results aren’t documented here.'},
+ {id:'zkw', words:/zkw|logist|xpert|module owner|solution owner/i, answer:'At ZKW Group (2016–2018), Jinze was solution owner for logistics modules in the xpert ERP system. This is the part of his background most directly relevant to ERP logistics ownership. The profile doesn’t specify individual workflows, rollout scope, or team size.'},
+ {id:'sap', words:/\bsap\b|abap|odata|\brap\b|\bcap\b|\bcds\b|\bbtp\b|\bbas\b|badi|bapi|sd\/mm|skills|technolog|stack|kompetenz/i, answer:'The strongest documented SAP skill cluster is at ÖBB: ABAP OO, CDS, OData, RAP, CAP, BTP, BAS, SD/MM, BAdIs, and BAPIs. Wienerberger shows a different side of the stack: SAP MES/MII, HANA migration, and go-live. These roles are the best places to ask how Jinze applied the tools in practice.'},
+ {id:'unicredit', words:/unicredit|leas|\bpisa\b|\blisa\b|fleet|bank austria/i, answer:'At UniCredit Leasing Austria (2014), Jinze’s web and software work included the PISa leasing-management application for Bank Austria, a leasing calculator, and the LISA transport-fleet application. These are concrete examples of building software for business workflows before his later SAP roles.'},
+ {id:'apa', words:/\bapa\b|soap|pdln|press agency/i, answer:'At APA-IT (2013–2014), Jinze worked in software development for the Austria Press Agency. His résumé names the design and implementation of the PDLN SOAP services. Ask Jinze directly about the service interfaces, deployment, or design decisions.'},
+ {id:'education', words:/educat|study|studied|degree|master|bachelor|university|tu wien|studium|ausbildung/i, answer:'Jinze studied at TU Wien. His bachelor’s in technical informatics (2003–2009) focused on embedded systems. His later studies in Information & Knowledge Management (2009–2012) focused on e-commerce and web development.'},
+ {id:'languages', words:/language|sprach|german|english|chinese|deutsch|englisch|chinesisch/i, answer:'Jinze’s résumé lists German, English, and Chinese. It does not specify proficiency levels.'}
+];
+const prompts=['What SAP work did Jinze do at ÖBB?','Tell me about his MES experience','How do his ÖBB and Wienerberger roles compare?','What did Jinze build before SAP?'];
+const chat=document.querySelector('#chat');
+const field=document.querySelector('#question');
+let context=[];
+const byId=id=>topics.find(topic=>topic.id===id);
+function respond(question){
+ if(/\b(salary|compensation|address|phone|email|available|availability|visa|citizenship|anschrift|gehalt|telefon)\b/i.test(question))return 'That information isn’t included in this profile. Please ask Jinze directly through the channel where you received this link.';
+ if(/before sap|earlier roles|pre.sap/i.test(question)){context=['unicredit','apa'];return context.map(id=>byId(id).answer).join('\n\n');}
+ const matches=topics.filter(topic=>topic.words.test(question));
+ const specific=matches.filter(({id})=>!['overview','sap'].includes(id));
+ const selected=specific.length?specific:matches;
+ if(selected.length){context=selected.map(({id})=>id);return selected.map(({answer})=>answer).join('\n\n');}
+ if(context.length&&/\b(more|there|them|that|project|results|outcome|impact|team|metrics|details|mehr|projekt)\b/i.test(question))return 'The profile has no further verified project details or outcomes for the role we just discussed. For an interview, ask Jinze what he owned, how he approached implementation, and what changed after delivery.';
+ return 'I don’t have a documented answer to that. Try asking about ÖBB, SAP skills, Wienerberger’s MES work, ERP logistics at ZKW, earlier software projects, or education.';
+}
+function add(label,content,isQuestion=false){
+ const entry=document.createElement('article');
+ entry.className=isQuestion?'entry question':'entry';
+ const name=document.createElement('div'); name.className='label'; name.textContent=label;
+ const body=document.createElement('p'); body.textContent=content;
+ entry.append(name,body); chat.append(entry);
+ return entry;
+}
+function ask(question){
+ const value=question.trim();
+ if(!value)return;
+ add('You',value,true); const reply=add('Profile assistant',respond(value));
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ chat.scrollTo({top:reply.getBoundingClientRect().top-chat.getBoundingClientRect().top+chat.scrollTop-16,behavior:reduce?'auto':'smooth'});
+ field.value=''; field.focus({preventScroll:true});
+}
+function reset(){
+ context=[];chat.replaceChildren();
+ add('Profile assistant','Hi. I can walk you through Jinze’s SAP, manufacturing, and ERP experience. Pick a question below or type your own.');
+ const list=document.createElement('div');list.className='prompt-list';
+ for(const question of prompts){
+  const button=document.createElement('button');button.className='prompt';button.type='button';
+  button.dataset.question=question;button.textContent=question;list.append(button);
+ }
+ chat.append(list);chat.scrollTop=0;
+}
+document.querySelector('#ask').addEventListener('submit',event=>{event.preventDefault();ask(field.value);});
+document.querySelector('#clear').addEventListener('click',()=>{reset();field.value='';field.focus({preventScroll:true});});
+document.addEventListener('click',event=>{const button=event.target.closest('button[data-question]');if(button)ask(button.dataset.question);});
+reset();
+</script>
+</body>
+</html>
