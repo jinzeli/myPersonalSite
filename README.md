@@ -22,3 +22,4 @@ For project records, include the business problem, Jinze’s own contribution, t
 
 The legacy browser knowledge file is excluded from the local server’s asset list. The existing Sites manifest still describes the former static deployment. The API needs a server-backed deployment and a configured secret before it can serve a hosted preview.
 # myPersonalSite
+# myPersonalSite
